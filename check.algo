@@ -1,0 +1,44 @@
+ALGORITHM algorithm_name
+VAR
+    text: STRING
+    nbCar , nbMots ,nbVoy: INTEGER
+    voyelle : ARRAY_OF STRING[5];
+    i,y : INTEGER
+BEGIN
+    nbCar := 0
+    nbMots := 0
+    nbVoy := 0
+    voyelle := ["a", "e", "i", "o", "u" , "y"]
+    write("ecrire une phrase")
+    read(text)
+    //pour ne pas avoir d'erreur 
+    WHILE (text = "") DO
+        write("ecrire une phrase")
+    END_WHILE
+
+    //vrai algo
+    i := 0
+    WHILE (text[i] != ".") DO
+    i := i + 1
+    nbCar := nbCar + 1 // longueur de la phrase augmente tant qu'on a pas atteint le pont final
+
+        FOR y FROM 0 TO 5 DO //step optionnel
+
+            IF (text[i] = voyelle[y]) THEN
+            nbVoy := nbVoy + 1 //nombre de voyelle augmente si le carctere appartient au tableau des voyelle
+            END_IF
+
+        END_FOR
+
+    IF (text[i] = " ") THEN // les espaces
+        nbMots := nbMots + 1 // nombre de mots augment a la detection d'un espace
+    END_IF
+
+    END_WHILE
+    nbCar := nbCar + 1 // comptabiliser le . finale qui annule la boocle
+
+    //resultats
+    write("Longueur : ", nbCar)
+    write("Nombre de mots : ", nbMots)
+    write("Nombre de voyelles : ", nbVoy)
+END
